@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "name": "expense-budget-tracker",
+  "displayName": "Expense Budget Tracker",
+  "description": "Personal finance tracker web application with transaction management, budget limits, and monthly summaries",
+  "createdAt": "2026-05-29T00:00:00.000Z",
+  "updatedAt": "2026-05-29T00:00:00.000Z",
+  "status": "completed",
+  "tags": ["web-app", "finance", "vanilla-js", "localstorage"]
+}

@@ -1,0 +1,271 @@
+/* ============================================
+   SAKUKU - PERSONAL FINANCE TRACKER
+   CSS Variables & Theme System
+   ============================================ */
+
+/* 1. LIGHT MODE (Soft Pink Pastel) */
+:root {
+    --bg-main:      #fff0f3;
+    --bg-card:      #ffffff;
+    --text-main:    #2d1a1e;
+    --text-muted:   #8a7075;
+    --border-color: #f7d6dc;
+    --input-bg:     #fff8f9;
+}
+
+/* 2. DARK MODE */
+html.dark {
+    --bg-main:      #111827;
+    --bg-card:      #1f2937;
+    --text-main:    #f9fafb;
+    --text-muted:   #9ca3af;
+    --border-color: #374151;
+    --input-bg:     #111827;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ============================================
+   CARD COMPONENT
+   ============================================ */
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ============================================
+   INPUT & SELECT FIELDS
+   ============================================ */
+
+.input-field {
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   THEME TOGGLE BUTTON
+   ============================================ */
+
+#themeToggle {
+    background-color: rgba(255, 222, 148, 0.23);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+html.dark #themeToggle {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+/* ============================================
+   TRANSACTION LIST
+   ============================================ */
+
+#transactionList li {
+    padding: 0.75rem 0;
+    animation: fadeIn 0.2s ease;
+}
+
+/* Highlight item pengeluaran yang melebihi batas */
+#transactionList li.over-limit {
+    background-color: rgba(239, 68, 68, 0.08);
+    border-radius: 0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    border-left: 3px solid #ef4444;
+}
+
+/* Custom Scrollbar */
+#transactionList::-webkit-scrollbar {
+    width: 5px;
+}
+#transactionList::-webkit-scrollbar-track {
+    background: transparent;
+}
+#transactionList::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+/* ============================================
+   MONTHLY SUMMARY
+   ============================================ */
+
+.monthly-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+}
+
+.monthly-row .label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.monthly-row .value {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   CATEGORY BADGE (di transaction list)
+   ============================================ */
+
+.category-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ============================================
+   CATEGORY CHIPS (di card kelola kategori)
+   ============================================ */
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.15s ease;
+}
+
+.category-chip--default {
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+}
+
+.category-chip--custom {
+    background-color: #eef2ff;
+    color: #4338ca;
+    border-color: #c7d2fe;
+}
+
+html.dark .category-chip--custom {
+    background-color: #1e1b4b;
+    color: #a5b4fc;
+    border-color: #3730a3;
+}
+
+.chip-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    font-size: 0.55rem;
+    line-height: 1;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.15s, background-color 0.15s;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.chip-delete:hover {
+    opacity: 1;
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.category-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--bg-main);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ============================================
+   SUMMARY STAT BLOCKS
+   ============================================ */
+
+.stat-block {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+}
+
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   DONUT CHART
+   ============================================ */
+
+/* SVG sudah pakai inline style transition, ini untuk fallback */
+#chartIncome,
+#chartExpense {
+    transition: stroke-dasharray 0.6s ease, stroke-dashoffset 0.6s ease;
+}
+
+/* ============================================
+   RESPONSIVE TWEAKS
+   ============================================ */
+
+@media (max-width: 640px) {
+    h1 { font-size: 1.75rem; }
+}
